@@ -9,10 +9,6 @@ https://docs.godotengine.org/en/latest/getting_started/first_2d_game/index.html
 
 Game pertama saya menggunakan Godot 4.
 
-## Screenshot
-
-![Gameplay](screenshots/gameplay.png)
-
 ## Fitur
 - Movement 4 arah
 - Enemy spawning
