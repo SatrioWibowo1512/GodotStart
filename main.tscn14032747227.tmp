@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ca2pg87krwjma"]
+
+[ext_resource type="Script" uid="uid://duxqqqj5xf25e" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dqq6my1170lce" path="res://enemy.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bx5o3erbeog5c" path="res://player.tscn" id="2_h2yge"]
+
+[sub_resource type="Curve2D" id="Curve2D_1bvp3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -2, 0, 0, 0, 0, 477, 3, 0, 0, 0, 0, 479, 719, 0, 0, 0, 0, 4, 715, 0, 0, 0, 0, 0, -2)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=1972609624]
+script = ExtResource("1_0xm2m")
+enemy_scene = ExtResource("2_1bvp3")
+
+[node name="Player" parent="." unique_id=962845103 instance=ExtResource("2_h2yge")]
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1281593573]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=135766294]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=394459395]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=785465851]
+position = Vector2(240, 450)
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=951132638]
+curve = SubResource("Curve2D_1bvp3")
+
+[node name="EnemySpawnLocation" type="PathFollow2D" parent="EnemyPath" unique_id=347187361]
+position = Vector2(0, -2)
+rotation = 0.010481797
+
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_enemy_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
